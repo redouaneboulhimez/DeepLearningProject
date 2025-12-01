@@ -28,8 +28,9 @@ def train_model(use_transfer_learning=True, base_model='VGG16', epochs=50, batch
         # If running from src directory
         train_dir = 'data/train'
         val_dir = 'data/validation'
-        model_save_path = 'models/vehicle_damage_model.h5'
-        history_path = 'models/training_history.png'
+        project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        model_save_path = os.path.join(project_root, 'models', 'vehicle_damage_model.h5')
+        history_path = os.path.join(project_root, 'models', 'training_history.png')
     
     # Create models directory if it doesn't exist
     os.makedirs(os.path.dirname(model_save_path), exist_ok=True)
