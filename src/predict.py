@@ -69,10 +69,10 @@ def predict_damage(image_path, model_path=None, show_image=True):
         
         # Interpret result
         if prediction > 0.5:
-            result = "DAMAGED"
+            result = "UNDAMAGED"
             confidence = prediction * 100
         else:
-            result = "UNDAMAGED"
+            result = "DAMAGED"
             confidence = (1 - prediction) * 100
         
         # Display results
