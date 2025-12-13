@@ -22,7 +22,8 @@ DLProjet/
 │   ├── data_preprocessing.py  # Data loading and preprocessing
 │   ├── model.py               # CNN model definitions
 │   ├── train.py              # Training script
-│   └── predict.py            # Prediction script
+│   ├── predict.py            # Prediction script
+│   └── app.py                # Web interface (Streamlit)
 ├── requirements.txt
 └── README.md
 ```
@@ -75,17 +76,32 @@ python src/train.py --epochs 100 --batch-size 16
 
 ### 4. Make Predictions
 
-#### Single Image:
+#### Option A: Web Interface (Recommended) 🚀
+Launch the interactive web interface with drag-and-drop support:
+
+```bash
+streamlit run src/app.py
+```
+
+This will open a web browser with a user-friendly interface where you can:
+- Drag and drop single images for instant predictions
+- Upload multiple images for batch processing
+- View results with visual feedback
+- Download results as CSV
+
+#### Option B: Command Line
+
+**Single Image:**
 ```bash
 python src/predict.py path/to/image.jpg
 ```
 
-#### Batch Processing:
+**Batch Processing:**
 ```bash
 python src/predict.py path/to/images/ --batch
 ```
 
-#### Interactive Mode:
+**Interactive Mode:**
 ```bash
 python src/predict.py
 # Then enter the image path when prompted
@@ -184,6 +200,7 @@ python src/predict.py image.jpg --model models/custom_model.h5
 - OpenCV
 - Matplotlib
 - scikit-learn
+- Streamlit (for web interface)
 
 ## License
 
